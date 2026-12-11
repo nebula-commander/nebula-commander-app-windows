@@ -5,3 +5,6 @@ docker/keycloak/*.sh text eol=lf
 # CRLF checkout breaks those builders with "$'\r': command not found" when built from
 # a Windows checkout (e.g. via WSL).
 *.nix text eol=lf
+
+# Signed fixtures are byte-exact: no line-ending conversion.
+tests-setup/fixtures/* -text
