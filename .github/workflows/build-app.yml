@@ -9,6 +9,9 @@ on:
       - '**.cs'
       - '**.xaml'
       - '*.csproj'
+      - 'setup/**'
+      - 'tests-setup/**'
+      - 'app-compat.json'
       - 'Assets/**'
       - '.github/workflows/build-app.yml'
   workflow_dispatch:
@@ -17,6 +20,26 @@ permissions:
   contents: write
 
 jobs:
+  setup-tests:
+    name: Setup bootstrapper tests + build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Unit tests
+        run: dotnet test tests-setup/SetupTests.csproj -c Release
+      # Compile check of the real exe. It has no app MSI embedded, so it is a dev build and is
+      # not released; nebula-commander-distribution builds the shipping one with the MSI.
+      - name: Publish bootstrapper (dev build)
+        run: dotnet publish setup/NebulaCommanderSetup.csproj -c Release -o setup-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NebulaCommanderSetup-dev
+          path: setup-out/NebulaCommanderSetup.exe
+          if-no-files-found: error
+
   build:
     name: Build Windows App (WinUI 3)
     runs-on: windows-latest

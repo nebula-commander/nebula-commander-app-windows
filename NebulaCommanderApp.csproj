@@ -78,4 +78,12 @@
     -->
     <PublishTrimmed>False</PublishTrimmed>
   </PropertyGroup>
+  <!-- The setup bootstrapper and its tests live in subfolders with their own projects. -->
+  <ItemGroup>
+    <Compile Remove="setup\**;tests-setup\**" />
+    <EmbeddedResource Remove="setup\**;tests-setup\**" />
+    <None Remove="setup\**;tests-setup\**" />
+    <Content Remove="setup\**;tests-setup\**" />
+  </ItemGroup>
+
 </Project>

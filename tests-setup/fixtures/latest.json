@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "version": "0.9.3",
+  "tag": "v0.9.3",
+  "git_commit": "dddddddddddddddddddddddddddddddddddddddd",
+  "commit_time": 1,
+  "released": "2026-12-11T00:00:00Z",
+  "assets": {},
+  "components": {
+    "service": {
+      "version": "0.11.0",
+      "api_version": 3,
+      "min_app_api_version": 2,
+      "assets": {
+        "windows-amd64": {
+          "url": "https://github.com/nebula-commander/nebula-commander-distribution/releases/download/service-v0.11.0/NebulaCommanderService-windows-amd64.msi",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "history": [
+        {
+          "version": "0.10.0",
+          "api_version": 2,
+          "min_app_api_version": 1,
+          "assets": {
+            "windows-amd64": {
+              "url": "https://github.com/nebula-commander/nebula-commander-distribution/releases/download/service-v0.10.0/NebulaCommanderService-windows-amd64.msi",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          }
+        },
+        {
+          "version": "0.9.9",
+          "api_version": 1,
+          "min_app_api_version": 1,
+          "assets": {
+            "windows-amd64": {
+              "url": "https://github.com/nebula-commander/nebula-commander-distribution/releases/download/service-v0.9.9/NebulaCommanderService-windows-amd64.msi",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

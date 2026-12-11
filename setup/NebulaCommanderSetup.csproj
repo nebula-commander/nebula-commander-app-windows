@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Setup bootstrapper: installs/upgrades the Nebula Commander service when it is missing or
+       incompatible (newest compatible release from the signed manifest), then installs the app MSI
+       embedded in this exe. Release builds embed the app MSI: pass -p:AppMsiPath=<msi> (done by
+       nebula-commander-distribution). Without it the exe is a dev build that can't install the app. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>NebulaCommanderSetup</AssemblyName>
+    <RootNamespace>NebulaCommander.Setup</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Version Condition="'$(AppVersion)' != ''">$(AppVersion)</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.5.1" />
+    <EmbeddedResource Include="..\app-compat.json" LogicalName="app-compat.json" />
+    <EmbeddedResource Include="$(AppMsiPath)" LogicalName="NebulaCommanderApp.msi" Condition="'$(AppMsiPath)' != ''" />
+  </ItemGroup>
+
+</Project>
