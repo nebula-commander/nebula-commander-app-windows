@@ -70,11 +70,9 @@ Output: `bin\Release\net10.0-windows10.0.26100.0\win-x64\publish\NebulaCommander
   `PublishSingleFile` are already set in the csproj, so no extra publish
   flags are needed.
 
-Packaging into the installable MSI (alongside `ncclient.exe`/
-`ncclient-service.exe`) is handled by
-`installer/windows/Product.wxs` - see `installer/windows/README.md`. CI
-publishes this exe automatically on a version tag (`build-windows-app` job
-in `.github/workflows/build-ncclient-binaries.yml`).
+Packaging into the installable MSI and setup bootstrapper is handled by
+`nebula-commander-distribution`. CI here publishes the exe on a version tag
+(`.github/workflows/build-app.yml`).
 
 ## Project layout
 
