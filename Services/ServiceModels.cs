@@ -3,10 +3,10 @@ using System.Text.Json.Serialization;
 namespace NebulaCommanderApp.Services;
 
 // DTOs for the service's pipe API (see ServiceApi.cs). Field names match
-// client/config.py / client/service_api.py exactly.
+// ncclient/core/config.py / ncclient/core/service_api.py exactly.
 
 /// <summary>A locally-accepted subnet route: (route, via) - identifies which offered
-/// entry in available-routes.json this corresponds to. Matches client/ncclient.py's
+/// entry in available-routes.json this corresponds to. Matches ncclient/cli.py's
 /// accepted_subnet_routes shape exactly.</summary>
 public sealed class SubnetRouteRef
 {
@@ -18,7 +18,7 @@ public sealed class SubnetRouteRef
 }
 
 /// <summary>The locally-accepted exit node, identified by its gateway's Nebula IP -
-/// at most one at a time. Matches client/ncclient.py's accepted_exit_node shape.</summary>
+/// at most one at a time. Matches ncclient/cli.py's accepted_exit_node shape.</summary>
 public sealed class ExitNodeRef
 {
     [JsonPropertyName("via")]
@@ -57,14 +57,14 @@ public sealed class NebulaSettings
     public bool? HostExitActive { get; set; }
 }
 
-/// <summary>client/connectivity.py's get_connectivity (only the fields the app shows).</summary>
+/// <summary>ncclient/core/connectivity.py's get_connectivity (only the fields the app shows).</summary>
 public sealed class ConnectivityInfo
 {
     [JsonPropertyName("overlay_ip")]
     public string? OverlayIp { get; set; }
 }
 
-/// <summary>One enrolled network - client/service_api.py's list_networks.</summary>
+/// <summary>One enrolled network - ncclient/core/service_api.py's list_networks.</summary>
 public sealed class NetworkInfo
 {
     [JsonPropertyName("id")]
@@ -100,7 +100,7 @@ public sealed class NetworkInfo
 
 /// <summary>One entry from available-routes.json - everything this node is
 /// currently authorized to consume (server-side "Used by" list), independent
-/// of what's been locally accepted. Written by client/ncclient.py's
+/// of what's been locally accepted. Written by ncclient/cli.py's
 /// extract_available_routes/_write_available_routes.</summary>
 public sealed class AvailableRoute
 {
@@ -118,7 +118,7 @@ public sealed class AvailableRoute
 }
 
 /// <summary>status.json - the service's self-reported state (see
-/// client/windows/shared_paths.py::save_status).</summary>
+/// ncclient/windows/shared_paths.py::save_status).</summary>
 public sealed class NebulaStatus
 {
     [JsonPropertyName("state")]
@@ -131,7 +131,7 @@ public sealed class NebulaStatus
     public string? UpdatedAt { get; set; }
 }
 
-/// <summary>Automatic updates - client/service_api.py's get_update_status
+/// <summary>Automatic updates - ncclient/core/service_api.py's get_update_status
 /// (settings.json's auto_update merged with update-status.json).</summary>
 public sealed class UpdateStatus
 {

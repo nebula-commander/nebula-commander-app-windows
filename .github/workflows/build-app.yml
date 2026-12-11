@@ -1,0 +1,66 @@
+name: Build Windows App
+
+on:
+  push:
+    tags:
+      - 'v*'
+  pull_request:
+    paths:
+      - '**.cs'
+      - '**.xaml'
+      - '*.csproj'
+      - 'Assets/**'
+      - '.github/workflows/build-app.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Windows App (WinUI 3)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      # Self-contained single-file publish: WindowsAppSDKSelfContained, SelfContained and
+      # PublishSingleFile are set in the csproj.
+      - name: Publish self-contained single-file exe
+        run: dotnet publish NebulaCommanderApp.csproj -c Release -r win-x64
+
+      - name: Prepare artifact
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          cp "bin/Release/net10.0-windows10.0.26100.0/win-x64/publish/NebulaCommanderApp.exe" artifacts/NebulaCommanderApp-windows-amd64.exe
+          (cd artifacts && sha256sum NebulaCommanderApp-windows-amd64.exe > SHA256SUMS.txt)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NebulaCommanderApp-windows-amd64
+          path: artifacts/*
+          if-no-files-found: error
+
+  release:
+    name: Upload to Release
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: NebulaCommanderApp-windows-amd64
+          path: artifacts
+      - uses: softprops/action-gh-release@v2.4.2
+        with:
+          files: artifacts/*
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          overwrite_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

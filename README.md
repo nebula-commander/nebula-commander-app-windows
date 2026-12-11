@@ -2,9 +2,10 @@
 
 A windowed, side-tab (Status / Enrollment / Settings) desktop app that
 minimizes to the tray on close instead of exiting. It's a native front end
-for the `NebulaCommanderService` Windows Service (`client/windows/service.py`)
+(Repo: nebula-commander-app-windows; the service lives in nebula-commander-service.)
+for the `NebulaCommanderService` Windows Service (`ncclient/windows/service.py`)
 - it doesn't run the VPN itself. Everything it shows or changes goes through
-the service's named-pipe API (`client/windows/pipe_protocol.py`); it never
+the service's named-pipe API (`ncclient/windows/pipe_protocol.py`); it never
 touches `%ProgramData%\nebula-commander\`, which is
 SYSTEM/Administrators-only.
 
@@ -129,7 +130,7 @@ Tray/
   An earlier design shared that folder with all local users, which let any
   user replace the `nebula.exe` the LocalSystem service runs (SYSTEM code
   execution) and read the node's private key. New features need a pipe
-  command (`client/windows/pipe_server.py`'s `_COMMANDS`, marked READ or
+  command (`ncclient/windows/pipe_server.py`'s `_COMMANDS`, marked READ or
   MANAGE) plus a `ServiceApi` wrapper here.
 - **`PipeClient` must connect with `TokenImpersonationLevel.Identification`.**
   .NET's default (`None`, anonymous) leaves the service unable to tell who's

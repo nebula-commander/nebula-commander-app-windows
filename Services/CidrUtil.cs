@@ -4,7 +4,7 @@ namespace NebulaCommanderApp.Services;
 
 /// <summary>
 /// CIDR overlap checking for the subnet-route accept picker - mirrors
-/// client/ncclient.py's validate_new_subnet_route
+/// ncclient/cli.py's validate_new_subnet_route
 /// (ipaddress.ip_network(...).overlaps(...)) so the Windows app rejects the
 /// same conflicting selections the CLI would, without needing to shell out
 /// to Python for it.

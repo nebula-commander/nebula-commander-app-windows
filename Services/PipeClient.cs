@@ -8,7 +8,7 @@ using Microsoft.Win32.SafeHandles;
 namespace NebulaCommanderApp.Services;
 
 /// <summary>
-/// Named-pipe API to the service - see client/windows/pipe_protocol.py and
+/// Named-pipe API to the service - see ncclient/windows/pipe_protocol.py (nebula-commander-service) and
 /// pipe_server.py. This is the app's only way to read or change service state:
 /// %ProgramData%\nebula-commander\ is SYSTEM/Administrators-only.
 ///

@@ -5,7 +5,7 @@ namespace NebulaCommanderApp.Services;
 
 /// <summary>
 /// Typed wrappers over <see cref="PipeClient"/> - one per command in
-/// client/windows/pipe_protocol.py. Read calls return a fallback value when the
+/// ncclient/windows/pipe_protocol.py. Read calls return a fallback value when the
 /// service can't be reached; change calls return the raw
 /// <see cref="PipeClient.PipeResponse"/> so callers can show its error (and
 /// handle <see cref="PipeClient.PipeResponse.AdministratorRequired"/>).

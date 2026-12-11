@@ -4,7 +4,7 @@ namespace NebulaCommanderApp.Services;
 
 /// <summary>
 /// Lets Windows Installer replace this app while it runs - an automatic update
-/// (client/windows/updater.py) installs the MSI quietly while the app may be open or
+/// (ncclient/windows/updater.py) installs the MSI quietly while the app may be open or
 /// sitting in the tray. The installer's Restart Manager asks running apps to close
 /// with WM_QUERYENDSESSION / WM_ENDSESSION (ENDSESSION_CLOSEAPP), then restarts the
 /// ones registered with RegisterApplicationRestart. Closing the window normally only
